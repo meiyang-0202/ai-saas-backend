@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Plan {
+  FREE
+  PRO
+  TEAM
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  plan      Plan     @default(FREE)
+  createdAt DateTime @default(now())
+
+  projects  Project[]
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  name      String
+  idea      String
+  result    Json?
+  userId    String
+  createdAt DateTime @default(now())
+
+  executions Execution[]
+}
+
+model Execution {
+  id        String   @id @default(uuid())
+  agentName String
+  input     String
+  output    String
+  projectId String
+  createdAt DateTime @default(now())
+}
